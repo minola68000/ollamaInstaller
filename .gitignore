@@ -1,0 +1,42 @@
+# Ollama installer: コミット対象は以下に限定する
+#   .gitignore, README.md,
+#   scripts/install-ollama-gemma.bat, scripts/install-ollama-gemma.sh
+# 上記以外はすべて無視（ホワイトリスト方式）
+
+# ルート直下は README.md と .gitignore 以外を無視
+/*
+!/.gitignore
+!/README.md
+!/scripts
+
+# scripts 以下はインストーラー関連のみ許可
+/scripts/*
+!/scripts/install-ollama-gemma.bat
+!/scripts/install-ollama-gemma.sh
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / エディタ
+.vscode/
+.idea/
+.cursor/
+
+# Node / その他
+node_modules/
+.npm
+.pnpm-debug.log*
+docs/
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.node-version
+
+# 一時・ローカル
+*.log
+.env
+.env.*
+!.env.example
+OllamaSetup.exe
